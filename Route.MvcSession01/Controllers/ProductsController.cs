@@ -7,28 +7,24 @@ public class ProductsController : Controller
 {
     private readonly ProductStore _store = new();
 
-    // GET /Products
     public IActionResult Index()
     {
         var products = _store.GetAll();
         return View(products);
     }
 
-    // GET /Products/Details/2
     public IActionResult Details(int id)
     {
         var product = _store.GetById(id);
         if (product is null)
-            return NotFound();     // 404
+            return NotFound();
 
-        return View(product);      // 200 + HTML
+        return View(product);
     }
 
-    // GET /Products/GetProduct - can ONLY return JSON
     public JsonResult GetProduct()
         => Json(new { Id = 1, Name = "Laptop" });
 
-    // GET /Products/Product/5 - the result depends on a condition
     public IActionResult Product(int id)
     {
         if (id > 100) return NotFound();
@@ -36,6 +32,6 @@ public class ProductsController : Controller
         return Json(new { Id = id });
     }
 
-    [NonAction]                    // NOT reachable by URL
+    [NonAction]
     public void Helper() { }
 }
